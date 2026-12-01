@@ -66,7 +66,11 @@ public class ProjectileRainBow extends Projectile {
 
     public void setName(@Nullable String customName, byte customColor) {
         if(customName != null){
-            this.data = (TextFormatting.get(customColor) + customName).toLowerCase(Locale.ROOT).hashCode();
+            if(customColor < 0){
+                this.data = customName.toLowerCase(Locale.ROOT).hashCode();
+            }else {
+                this.data = (TextFormatting.get(customColor) + customName).toLowerCase(Locale.ROOT).hashCode();
+            }
             return;
         }
         this.data = 0;

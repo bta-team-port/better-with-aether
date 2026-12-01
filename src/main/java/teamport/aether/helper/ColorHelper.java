@@ -67,9 +67,15 @@ public class ColorHelper extends Dispatcher<Integer, ColorHelper.ColorFrame> {
     public static ColorFrame getPartileColor(@NotNull ItemStack itemStack) {
         String name = itemStack.getCustomName();
         if(name != null){
-            TextFormatting formatting = TextFormatting.get(itemStack.getCustomColor());
-            int key = (formatting + name).toLowerCase(Locale.ROOT).hashCode();
-            return ColorHelper.getInstance().getDispatch(key);
+            byte customColor = itemStack.getCustomColor();
+            if(customColor < 0){
+                int key = name.toLowerCase(Locale.ROOT).hashCode();
+                return ColorHelper.getInstance().getDispatch(key);
+            }else{
+                TextFormatting formatting = TextFormatting.get(customColor);
+                int key = (formatting + name).toLowerCase(Locale.ROOT).hashCode();
+                return ColorHelper.getInstance().getDispatch(key);
+            }
         }
         return ColorHelper.getInstance().getDefault();
     }
