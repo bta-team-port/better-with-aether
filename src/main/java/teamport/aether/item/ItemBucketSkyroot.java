@@ -51,39 +51,17 @@ public class ItemBucketSkyroot extends Item {
                     }
 
                     if (y >= 0 && y < world.getHeightBlocks() && (world.isAirBlock(x, y, z) || !world.getBlockMaterial(x, y, z).isSolid())) {
-                            if (world.dimension == Dimension.NETHER && blockToPlace.hasTag(BlockTags.IS_WATER)) {
-
-                                if (world.getBlockId(x, y, z) != 0) {
-                                    return stack;
-                                }
-
-                                player.swingItem();
-                                world.playSoundEffect(null, SoundCategory.WORLD_SOUNDS, x + 0.5f, y + 0.5f, z + 0.5f, "random.fizz", 0.5f, 2.6f + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.8f);
-                                for (int i = 0; i < 8; ++i) {
-                                    ParticleMaker.spawnParticle(world, "largesmoke", x + Math.random(), y + .2, z + Math.random(), 0.0, 0.0, 0.0, 0);
-                                }
-
-                                world.setBlockWithNotify(x, y, z, 0);
-
-                                if (player.getGamemode().hasBlockConsumption()) {
-                                    return new ItemStack(AetherItems.BUCKET_SKYROOT);
-                                }
-                            } else {
-                                if (this.blockToPlace == Blocks.FLUID_WATER_FLOWING) {
-                                    world.playSoundEffect(player, SoundCategory.WORLD_SOUNDS, x + 0.5F, y + 0.5F, z + 0.5F, "liquid.splash", 0.5F, 1.0F);
-                                }
-
-                                player.swingItem();
-                                Block<?> block1 = world.getBlock(x, y, z);
-                                block1.dropBlockWithCause(world, EnumDropCause.WORLD, x, y, z, world.getBlockMetadata(x, y, z), null, null);
-
-                                world.setBlockAndMetadataWithNotify(x, y, z, this.blockToPlace.id(), 0);
-                            }
-
-                            if (player.getGamemode().hasBlockConsumption()) {
-                                return new ItemStack(AetherItems.BUCKET_SKYROOT);
-                            }
+                        if (this.blockToPlace == Blocks.FLUID_WATER_FLOWING) {
+                            world.playSoundEffect(player, SoundCategory.WORLD_SOUNDS, x + 0.5F, y + 0.5F, z + 0.5F, "liquid.splash", 0.5F, 1.0F);
                         }
+                        player.swingItem();
+                        Block<?> block1 = world.getBlock(x, y, z);
+                        block1.dropBlockWithCause(world, EnumDropCause.WORLD, x, y, z, world.getBlockMetadata(x, y, z), null, null);
+                        world.setBlockAndMetadataWithNotify(x, y, z, this.blockToPlace.id(), 0);
+                        if (player.getGamemode().hasBlockConsumption()) {
+                            return new ItemStack(AetherItems.BUCKET_SKYROOT);
+                        }
+                    }
 
 
                 }
