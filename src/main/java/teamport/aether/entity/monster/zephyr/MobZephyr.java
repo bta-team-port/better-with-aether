@@ -143,7 +143,7 @@ public class MobZephyr extends MobFlying implements Enemy {
             }
 
             if (this.targetedEntity == null || this.aggroCooldown-- <= 0) {
-                Entity potentialTarget = this.world.getClosestPlayerToEntity(this, 100.0);
+                Entity potentialTarget = this.findPlayerToAttack();
                 if (potentialTarget instanceof Player p && p.gamemode != Gamemodes.CREATIVE && p.gamemode != Gamemodes.SPECTATOR) {
                     this.targetedEntity = potentialTarget;
                 }
