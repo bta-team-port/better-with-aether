@@ -265,7 +265,7 @@ public class AetherModels {
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.ORE_RAW_GRAVITITE));
 
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.BUCKET_SKYROOT));
-        dispatcher.addDispatch(new ItemModelStandard(AetherItems.BUCKET_SKYROOT_WATER));
+        dispatcher.addDispatch(new ItemModelSkyrootBucketWater(AetherItems.BUCKET_SKYROOT_WATER));
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.BUCKET_SKYROOT_MILK));
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.BUCKET_SKYROOT_POISON));
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.BUCKET_SKYROOT_REMEDY));
