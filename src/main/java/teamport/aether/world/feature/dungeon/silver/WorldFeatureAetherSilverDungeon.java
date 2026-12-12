@@ -209,7 +209,6 @@ public class WorldFeatureAetherSilverDungeon extends WorldFeatureMap<DungeonLogi
         this.world = world;
         this.random = new Random(logic.seed);
         this.logic = logic;
-        this.logic.setGenerated(true);
         this.dungeonAnchor = wfp(x, y, z);
         this.silverMaze = new WorldFeatureSilverMaze();
         this.bossPosition = wfp(x - 15, y + 4, z + 42).rotateYAroundPivot(dungeonAnchor, direction);
@@ -218,6 +217,8 @@ public class WorldFeatureAetherSilverDungeon extends WorldFeatureMap<DungeonLogi
         this.createInnerDecorations(x, y, z);
         this.createBossAndTreasure(x, y, z);
         this.createOuterDecorations(x, y, z);
+        this.logic.setGenerated(true);
+        AetherGlobals.LOGGER.info("[DungeonFix] Placed silver dungeon at {}, {}, {}", x, y, z);
         return true;
     }
 
@@ -257,7 +258,7 @@ public class WorldFeatureAetherSilverDungeon extends WorldFeatureMap<DungeonLogi
         List<WorldFeaturePoint> cloudPoints = getCloudPoints(x, y, z);
         for (WorldFeaturePoint cloudPoint : cloudPoints) {
             cloudPoint.rotateYAroundPivot(this.dungeonAnchor, this.direction);
-            new WorldFeatureAetherClouds(AetherBlocks.AERCLOUD_WHITE, (6 + random.nextInt(10)), false).place(world, random, new TilePos(cloudPoint.getX(), cloudPoint.getY(), cloudPoint.getZ()));
+            new WorldFeatureAetherClouds(AetherBlocks.AERCLOUD_WHITE, (6 + random.nextInt(10)), false).place(world, random, cloudPoint.getX(), cloudPoint.getY(), cloudPoint.getZ(), true);
         }
 
         // holystone base

@@ -26,7 +26,7 @@ public abstract class WorldFeatureMap<T extends DungeonLogic> extends WorldFeatu
     @SuppressWarnings("UnusedReturnValue")
     public T registerAndGenerate(World world, long seed, int x, int y, int z) {
         T logic = register(world, seed, x, y, z);
-        generate(logic, world, seed, x, y, z);
+        if (logic.generationAreaReady(world)) generate(logic, world, seed, x, y, z);
         return logic;
     }
 

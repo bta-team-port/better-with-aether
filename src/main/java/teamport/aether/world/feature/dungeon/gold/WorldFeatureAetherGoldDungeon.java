@@ -16,6 +16,7 @@ import net.minecraft.core.world.generate.feature.WorldFeatureFlowers;
 import net.minecraft.core.world.generate.feature.WorldFeatureTallGrass;
 import net.minecraft.core.world.pos.TilePos;
 import org.jspecify.annotations.NonNull;
+import teamport.aether.AetherGlobals;
 import teamport.aether.block.AetherBlocks;
 import teamport.aether.entity.boss.sunspirit.MobBossSunspirit;
 import teamport.aether.helper.AetherMathHelper;
@@ -189,7 +190,6 @@ public class WorldFeatureAetherGoldDungeon extends WorldFeatureMap<DungeonLogicG
         this.world = world;
         this.random = new Random(logic.seed);
         this.logic = logic;
-        this.logic.setGenerated(true);
         this.dungeonAnchor = new WorldFeaturePoint(x, y, z);
         this.bossPosition = new WorldFeaturePoint(x, y + RADIUS / 2 + 2, z);
         this.heightMap = new ArrayList<>();
@@ -200,6 +200,8 @@ public class WorldFeatureAetherGoldDungeon extends WorldFeatureMap<DungeonLogicG
         this.createHeightMap(x, y, z);
         this.createGrassOnTopLevel();
         this.createDecorations();
+        this.logic.setGenerated(true);
+        AetherGlobals.LOGGER.info("[DungeonFix] Placed gold dungeon at {}, {}, {}", x, y, z);
         return true;
     }
 
