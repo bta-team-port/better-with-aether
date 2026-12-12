@@ -10,9 +10,11 @@ import net.minecraft.core.block.Blocks;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.sound.SoundCategory;
 import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.ChunkPos;
 import net.minecraft.core.world.pos.TilePos;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import teamport.aether.AetherGlobals;
 import teamport.aether.block.dungeon.BlockLogicDungeonDoor;
 import teamport.aether.block.dungeon.BlockLogicLocked;
 import teamport.aether.block.dungeon.BlockLogicTrapped;
@@ -137,9 +139,37 @@ public abstract class DungeonLogic {
 
     protected abstract boolean canPlaceDungeon(World world);
 
+    protected boolean generationAreaReady(World world) {
+        return true;
+    }
+
+    protected final boolean populatedChunks(World world, WorldFeaturePoint a, WorldFeaturePoint b) {
+        int minX = Math.floorDiv(Math.min(a.getX(), b.getX()), 16);
+        int maxX = Math.floorDiv(Math.max(a.getX(), b.getX()), 16);
+        int minZ = Math.floorDiv(Math.min(a.getZ(), b.getZ()), 16);
+        int maxZ = Math.floorDiv(Math.max(a.getZ(), b.getZ()), 16);
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                ChunkPos pos = new ChunkPos(x, z);
+                if (!world.isChunkLoaded(pos) || !world.getChunk(pos).isTerrainPopulated) return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean reportedWaiting;
+
     protected boolean generate(World world) {
-        if (generated) return false;
+        if (generated || markedRemoved) return false;
+        if (!generationAreaReady(world)) {
+            if (!reportedWaiting) {
+                AetherGlobals.LOGGER.info("[DungeonFix] Waiting for chunks: {} at {}", getClass().getSimpleName(), position);
+                reportedWaiting = true;
+            }
+            return false;
+        }
         if (!canPlaceDungeon(world)) {
+            if (reportedWaiting) AetherGlobals.LOGGER.info("[DungeonFix] Site rejected after loading at {}", position);
             DungeonMap.remove(this.id);
             return false;
         }
