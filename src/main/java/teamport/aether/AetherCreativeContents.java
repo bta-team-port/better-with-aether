@@ -160,7 +160,6 @@ public final class AetherCreativeContents {
         REG.register(AetherItems.TOOL_SHOVEL_HOLYSTONE, after);
         REG.register(AetherItems.TOOL_PICKAXE_HOLYSTONE, after);
         REG.register(AetherItems.TOOL_AXE_HOLYSTONE, after);
-        REG.register(AetherItems.TOOL_AXE_SKYROOT, after);
         REG.register(AetherItems.TOOL_SWORD_HOLYSTONE, after);
         REG.register(AetherItems.TOOL_SHOVEL_ZANITE, after);
         REG.register(AetherItems.TOOL_PICKAXE_ZANITE, after);
