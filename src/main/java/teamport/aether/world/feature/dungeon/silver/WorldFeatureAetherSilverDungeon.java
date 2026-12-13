@@ -16,18 +16,16 @@ import net.minecraft.core.world.pos.TilePos;
 import org.jspecify.annotations.NonNull;
 import teamport.aether.AetherGlobals;
 import teamport.aether.block.AetherBlocks;
-import teamport.aether.block.terrain.BlockLogicCloudBase;
 import teamport.aether.entity.boss.valkyrie.queen.MobBossValkyrie;
 import teamport.aether.helper.AetherMathHelper;
 import teamport.aether.item.AetherItems;
-import teamport.aether.world.feature.chest.WorldFeatureAetherSilverChest;
+import teamport.aether.world.feature.chest.dungeon.AetherDungeonChest;
+import teamport.aether.world.feature.chest.dungeon.AetherSilverDungeonChest;
+import teamport.aether.world.feature.chest.treasure.AetherSilverTreasureChest;
 import teamport.aether.world.feature.dungeon.silver.component.WorldFeatureSilverMaze;
 import teamport.aether.world.feature.terrain.WorldFeatureAetherClouds;
 import teamport.aether.world.feature.terrain.WorldFeatureAetherTreeGoldenOak;
-import teamport.aether.world.feature.util.BlockPallet;
-import teamport.aether.world.feature.util.WorldFeatureBlock;
-import teamport.aether.world.feature.util.WorldFeatureComponent;
-import teamport.aether.world.feature.util.WorldFeaturePoint;
+import teamport.aether.world.feature.util.*;
 import teamport.aether.world.feature.util.map.WorldFeatureMap;
 
 import java.util.*;
@@ -53,108 +51,6 @@ public class WorldFeatureAetherSilverDungeon extends WorldFeatureMap<DungeonLogi
         ANGELIC.addEntry(AetherBlocks.CARVED_ANGELIC_LIGHT_LOCKED.id(), 0, 5);
         HOLYSTONE.addEntry(AetherBlocks.COBBLE_HOLYSTONE.id(), 0, 90);
         HOLYSTONE.addEntry(AetherBlocks.COBBLE_HOLYSTONE_MOSSY.id(), 0, 10);
-    }
-
-    private static final WeightedRandomBag<WeightedRandomLootObject> JUNK = new WeightedRandomBag<>();
-    private static final WeightedRandomBag<WeightedRandomLootObject> AMMO = new WeightedRandomBag<>();
-    private static final WeightedRandomBag<WeightedRandomLootObject> GADGET = new WeightedRandomBag<>();
-    private static final WeightedRandomBag<WeightedRandomLootObject> FOOD = new WeightedRandomBag<>();
-    private static final WeightedRandomBag<WeightedRandomLootObject> ARMOR = new WeightedRandomBag<>();
-
-    static {
-        // junk         8-10
-        JUNK.addEntry(new WeightedRandomLootObject(null), 80);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherItems.AMBROSIUM.getDefaultStack(), 1, 10), 40);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.TORCH_AMBROSIUM.getDefaultStack(), 1, 12), 30);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherItems.AMBER.getDefaultStack(), 1, 9), 20);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherItems.ZANITE.getDefaultStack(), 1, 5), 20);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.SAPLING_OAK_GOLDEN.getDefaultStack(), 1, 2), 20);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.FLOWER_PURPLE.getDefaultStack(), 1, 3), 20);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.FLOWER_WHITE.getDefaultStack(), 1, 3), 20);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.AEROGEL.getDefaultStack(), 1, 2), 20);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherItems.BUCKET_SKYROOT.getDefaultStack()), 10);
-
-        // ammo         2-5
-        AMMO.addEntry(new WeightedRandomLootObject(null), 8);
-        AMMO.addEntry(new WeightedRandomLootObject(AetherItems.AMMO_DART_GOLDEN.getDefaultStack(), 2, 6), 4);
-        AMMO.addEntry(new WeightedRandomLootObject(AetherItems.AMMO_DART_POISON.getDefaultStack(), 2, 6), 2);
-        AMMO.addEntry(new WeightedRandomLootObject(AetherItems.AMMO_DART_ENCHANTED.getDefaultStack(), 2, 6), 1);
-
-        // food         2-4
-        FOOD.addEntry(new WeightedRandomLootObject(null), 16);
-        FOOD.addEntry(new WeightedRandomLootObject(AetherItems.FOOD_HEALING_STONE.getDefaultStack(), 1, 4), 16);
-        FOOD.addEntry(new WeightedRandomLootObject(AetherItems.BUCKET_SKYROOT_POISON.getDefaultStack()), 8);
-        FOOD.addEntry(new WeightedRandomLootObject(AetherItems.BUCKET_SKYROOT_REMEDY.getDefaultStack()), 8);
-        FOOD.addEntry(new WeightedRandomLootObject(AetherItems.FOOD_GUMMY_BLUE.getDefaultStack(), 1, 2), 2);
-        FOOD.addEntry(new WeightedRandomLootObject(AetherItems.FOOD_GUMMY_GOLD.getDefaultStack(), 1, 2), 1);
-
-        // tools
-        int minTool = AetherItems.TOOL_PICKAXE_ZANITE.getMaxDamage() / 2;
-        int maxTool = AetherItems.TOOL_PICKAXE_ZANITE.getMaxDamage();
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_PICKAXE_ZANITE.getDefaultStack())
-            .setRandomMetadata(minTool, maxTool), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_AXE_ZANITE.getDefaultStack())
-            .setRandomMetadata(minTool, maxTool), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_ZANITE.getDefaultStack())
-            .setRandomMetadata(minTool, maxTool), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SHOVEL_ZANITE.getDefaultStack())
-            .setRandomMetadata(minTool, maxTool), 1);
-
-        // armor
-        float minArmorFactor = 1.0f / 2.0f;
-        float maxArmorFactor = 1.0f;
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_BOOTS_ZANITE.getDefaultStack())
-            .setRandomMetadata(MathHelper.ceil(AetherItems.ARMOR_BOOTS_ZANITE.getMaxDamage() * minArmorFactor), MathHelper.ceil(AetherItems.ARMOR_BOOTS_ZANITE.getMaxDamage() * maxArmorFactor)), 1);
-
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_HELMET_ZANITE.getDefaultStack())
-            .setRandomMetadata(MathHelper.ceil(AetherItems.ARMOR_HELMET_ZANITE.getMaxDamage() * minArmorFactor), MathHelper.ceil(AetherItems.ARMOR_HELMET_ZANITE.getMaxDamage() * maxArmorFactor)), 1);
-
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_LEGGINGS_ZANITE.getDefaultStack())
-            .setRandomMetadata(MathHelper.ceil(AetherItems.ARMOR_LEGGINGS_ZANITE.getMaxDamage() * minArmorFactor), MathHelper.ceil(AetherItems.ARMOR_LEGGINGS_ZANITE.getMaxDamage() * maxArmorFactor)), 1);
-
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_CHESTPLATE_ZANITE.getDefaultStack())
-            .setRandomMetadata(MathHelper.ceil(AetherItems.ARMOR_CHESTPLATE_ZANITE.getMaxDamage() * minArmorFactor), MathHelper.ceil(AetherItems.ARMOR_CHESTPLATE_ZANITE.getMaxDamage() * maxArmorFactor)), 1);
-
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_GLOVES_ZANITE.getDefaultStack())
-            .setRandomMetadata(MathHelper.ceil(AetherItems.ARMOR_GLOVES_ZANITE.getMaxDamage() * minArmorFactor), MathHelper.ceil(AetherItems.ARMOR_GLOVES_ZANITE.getMaxDamage() * maxArmorFactor)), 1);
-
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_TALISMAN_ZANITE.getDefaultStack())
-            .setRandomMetadata(MathHelper.ceil(AetherItems.ARMOR_TALISMAN_ZANITE.getMaxDamage() * minArmorFactor), MathHelper.ceil(AetherItems.ARMOR_TALISMAN_ZANITE.getMaxDamage() * maxArmorFactor)), 1);
-
-        // rare tool & armor
-        GADGET.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SHOOTER.getDefaultStack()), 20);
-
-        // rare
-        GADGET.addEntry(new WeightedRandomLootObject(null), 4);
-        GADGET.addEntry(new WeightedRandomLootObject(AetherItems.EGG_MOA_BLUE.getDefaultStack()), 3);
-        GADGET.addEntry(new WeightedRandomLootObject(AetherItems.MEDAL_VICTORY.getDefaultStack()), 1);
-    }
-
-    public static final WeightedRandomBag<WeightedRandomLootObject> TREASURE = new WeightedRandomBag<>();
-
-    static {
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_HOLY.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_STAFF_CLOUD.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_JEBBER.getDefaultStack()), 50.0);
-
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_TALISMAN_FEATHER_GOLD.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_TALISMAN_BUBBLE.getDefaultStack()), 50);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_CAPE_AGILITY.getDefaultStack()), 50);
-
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_HELMET_NEPTUNE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_BOOTS_NEPTUNE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_CHESTPLATE_NEPTUNE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_LEGGINGS_NEPTUNE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_GLOVES_NEPTUNE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_WOLF_NEPTUNE.getDefaultStack()), 200.0);
-
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_AXE_VALKYRIE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_VALKYRIE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SHOVEL_VALKYRIE.getDefaultStack()), 200.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_PICKAXE_VALKYRIE.getDefaultStack()), 200.0);
-
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.RECORD_DAWN.getDefaultStack()), 10.0);
-
     }
 
     public WorldFeatureAetherSilverDungeon(int direction) {
@@ -222,26 +118,6 @@ public class WorldFeatureAetherSilverDungeon extends WorldFeatureMap<DungeonLogi
         return true;
     }
 
-    public static @NonNull List<ItemStack> generateLoot(@NonNull Random random) {
-        List<ItemStack> loot = new ArrayList<>();
-        //min 8 max 10
-        int count = random.nextInt(3) + 8;
-        for (int i = 0; i < count; i++) loot.add(JUNK.getRandom(random).getItemStack());
-        // min 2 max 5
-        count = random.nextInt(4) + 2;
-        for (int i = 0; i < count; i++) loot.add(AMMO.getRandom(random).getItemStack());
-        // min 2 max 4
-        count = random.nextInt(3) + 2;
-        for (int i = 0; i < count; i++) loot.add(FOOD.getRandom(random).getItemStack());
-        // min 1 max 2
-        count = AetherMathHelper.invertedExponentialCapped(random, 0.5F, 2) + 1;
-        for (int i = 0; i < count; i++) loot.add(ARMOR.getRandom(random).getItemStack());
-        // min 0 max 2
-        count = AetherMathHelper.invertedExponentialCapped(random, 0.5F, 2);
-        for (int i = 0; i < count; i++) loot.add(GADGET.getRandom(random).getItemStack());
-        return loot;
-    }
-
     private @NonNull List<WorldFeaturePoint> getCloudPoints(int x, int y, int z) {
         List<WorldFeaturePoint> cloud = new ArrayList<>();
         for (int i = 0; i < 120; i++) {
@@ -274,7 +150,7 @@ public class WorldFeatureAetherSilverDungeon extends WorldFeatureMap<DungeonLogi
 
         Set<WorldFeatureBlock> chestSet = new HashSet<>(this.silverMaze.getChests().getBlockList());
         for (WorldFeatureBlock chest : chestSet) {
-            populateChest(this.world, this.random, chest, WorldFeatureAetherSilverDungeon::generateLoot);
+            AetherDungeonChest.populateChest(this.world, this.random, chest, AetherSilverDungeonChest::generateLoot);
             if (this.world.rand.nextInt(256) == 0 && chest.getBlockId() == AetherBlocks.CHEST_MIMIC_SKYROOT.id()) {
                 placeWallace(this.world, chest.getX(), chest.getY(), chest.getZ());
             }
@@ -315,7 +191,7 @@ public class WorldFeatureAetherSilverDungeon extends WorldFeatureMap<DungeonLogi
         boss.setDungeonID(this.logic.id);
         boss.setTrophy(AetherItems.KEY_SILVER.getDefaultStack());
 
-        new WorldFeatureAetherSilverChest().place(this.world, this.random, new TilePos(this.bossPosition.getX(), y, this.bossPosition.getZ()));
+        new AetherSilverTreasureChest().place(this.world, this.random, new TilePos(this.bossPosition.getX(), y, this.bossPosition.getZ()));
         List<WorldFeaturePoint> treasureDoor = new ArrayList<>();
         treasureDoor.add(new WorldFeaturePoint(x - 14, y + 2, z + 42));
         treasureDoor.add(new WorldFeaturePoint(x - 14, y + 2, z + 43));

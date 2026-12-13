@@ -21,7 +21,7 @@ import teamport.aether.block.AetherBlocks;
 import teamport.aether.entity.boss.sunspirit.MobBossSunspirit;
 import teamport.aether.helper.AetherMathHelper;
 import teamport.aether.item.AetherItems;
-import teamport.aether.world.feature.chest.WorldFeatureAetherGoldChest;
+import teamport.aether.world.feature.chest.treasure.AetherGoldTreasureChest;
 import teamport.aether.world.feature.terrain.WorldFeatureAetherTreeGoldenOak;
 import teamport.aether.world.feature.util.BlockPallet;
 import teamport.aether.world.feature.util.WorldFeatureBlock;
@@ -68,67 +68,6 @@ public class WorldFeatureAetherGoldDungeon extends WorldFeatureMap<DungeonLogicG
         WORLD_FEATURE.addEntry(() -> new WorldFeatureFlowers(AetherBlocks.FLOWER_WHITE.id(), 64, true), 4);
         WORLD_FEATURE.addEntry(() -> new WorldFeatureFlowers(AetherBlocks.FLOWER_PURPLE.id(), 64, true), 4);
         WORLD_FEATURE.addEntry(() -> new WorldFeatureAetherTreeGoldenOak(AetherBlocks.LEAVES_OAK_GOLDEN, AetherBlocks.LOG_OAK_GOLDEN, 6), 8);
-    }
-
-    private static final WeightedRandomBag<WeightedRandomLootObject> JUNK = new WeightedRandomBag<>();
-    private static final WeightedRandomBag<WeightedRandomLootObject> AMMO = new WeightedRandomBag<>();
-    private static final WeightedRandomBag<WeightedRandomLootObject> ARMOR = new WeightedRandomBag<>();
-
-    static {
-        // junk     8-10
-        JUNK.addEntry(new WeightedRandomLootObject(null), 8);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.BLOCK_AMBER.getDefaultStack(), 1, 8), 4);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.BLOCK_AMBROSIUM.getDefaultStack(), 1, 6), 2);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.BLOCK_ZANITE.getDefaultStack(), 1, 4), 2);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherBlocks.BLOCK_GRAVITITE.getDefaultStack(), 1, 2), 2);
-        JUNK.addEntry(new WeightedRandomLootObject(AetherItems.EGG_MOA_BLACK.getDefaultStack()), 1);
-
-        // ammo     2-5
-        AMMO.addEntry(new WeightedRandomLootObject(null), 8);
-        AMMO.addEntry(new WeightedRandomLootObject(AetherItems.AMMO_DART_GOLDEN.getDefaultStack(), 2, 6), 4);
-        AMMO.addEntry(new WeightedRandomLootObject(AetherItems.AMMO_DART_POISON.getDefaultStack(), 2, 6), 2);
-        AMMO.addEntry(new WeightedRandomLootObject(AetherItems.AMMO_DART_ENCHANTED.getDefaultStack(), 2, 6), 1);
-
-        // armor
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_AXE_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_PICKAXE_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SHOVEL_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_ZANITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_GLOVES_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_BOOTS_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_HELMET_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_CHESTPLATE_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_LEGGINGS_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_TALISMAN_GRAVITITE.getDefaultStack(), 1), 1);
-        ARMOR.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_LEGGINGS_GRAVITITE.getDefaultStack(), 1), 1);
-    }
-
-    public static final WeightedRandomBag<WeightedRandomLootObject> TREASURE = new WeightedRandomBag<>();
-
-    static {
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_PIG.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_VAMPIRE.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_FLAME.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SWORD_PHOENIX.getDefaultStack(), 1), 5);
-
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_GLOVES_PHOENIX.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_BOOTS_PHOENIX.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_HELMET_PHOENIX.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_CHESTPLATE_PHOENIX.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_LEGGINGS_PHOENIX.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_WOLF_PHOENIX.getDefaultStack(), 1), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ULT_GLOVES.getDefaultStack()), 10);
-
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.LIFESHARD.getDefaultStack(), 1, 2), 50.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_DUNGEON_COMPASS.getDefaultStack()), 25.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.RECORD_NETHER.getDefaultStack()), 10.0);
-
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_CAPE_INVISIBILITY.getDefaultStack()), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.ARMOR_SHIELD_REPULSION.getDefaultStack()), 100.0);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_BOW_PHOENIX.getDefaultStack()), 10);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_AXE_PHOENIX.getDefaultStack(), 1), 10);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_PICKAXE_PHOENIX.getDefaultStack(), 1), 10);
-        TREASURE.addEntry(new WeightedRandomLootObject(AetherItems.TOOL_SHOVEL_PHOENIX.getDefaultStack()), 10);
     }
 
     public WorldFeatureAetherGoldDungeon(int dir) {
@@ -203,21 +142,6 @@ public class WorldFeatureAetherGoldDungeon extends WorldFeatureMap<DungeonLogicG
         this.logic.setGenerated(true);
         AetherGlobals.LOGGER.info("[DungeonFix] Placed gold dungeon at {}, {}, {}", x, y, z);
         return true;
-    }
-
-
-    public static @NonNull List<ItemStack> generateLoot(@NonNull Random random) {
-        List<ItemStack> loot = new ArrayList<>();
-        //min 8 max 10
-        int count = random.nextInt(3) + 8;
-        for (int i = 0; i < count; i++) loot.add(JUNK.getRandom(random).getItemStack());
-        // min 4 max 10
-        count = random.nextInt(7) + 4;
-        for (int i = 0; i < count; i++) loot.add(AMMO.getRandom(random).getItemStack());
-        // min 1 max 2
-        count = AetherMathHelper.invertedExponentialCapped(random, 0.5F, 2) + 1;
-        for (int i = 0; i < count; i++) loot.add(ARMOR.getRandom(random).getItemStack());
-        return loot;
     }
 
     private void createMainSphere(int x, int y, int z) {
@@ -338,7 +262,7 @@ public class WorldFeatureAetherGoldDungeon extends WorldFeatureMap<DungeonLogicG
 
         WorldFeaturePoint chestPoint = new WorldFeaturePoint(x, y + 2 + RADIUS / 2, z - 4 + RADIUS);
         chestPoint.rotateYAroundPivot(dungeonAnchor, direction);
-        new WorldFeatureAetherGoldChest().place(world, random, new TilePos(chestPoint.getX(), chestPoint.getY(), chestPoint.getZ()));
+        new AetherGoldTreasureChest().place(world, random, new TilePos(chestPoint.getX(), chestPoint.getY(), chestPoint.getZ()));
         world.setBlockMetadataWithNotify(chestPoint.getX(), chestPoint.getY(), chestPoint.getZ(), BlockLogicRotatable.setDirection(0, direction));
 
         WorldFeaturePoint anchor = wfp(x, y, z);

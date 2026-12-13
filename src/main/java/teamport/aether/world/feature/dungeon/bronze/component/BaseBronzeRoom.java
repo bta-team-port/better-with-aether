@@ -14,11 +14,9 @@ import teamport.aether.block.AetherBlocks;
 import teamport.aether.block.dungeon.BlockLogicChestLocked;
 import teamport.aether.block.dungeon.BlockLogicDungeonDoor;
 import teamport.aether.block.dungeon.BlockLogicLocked;
-import teamport.aether.world.feature.dungeon.bronze.WorldFeatureAetherBronzeDungeon;
-import teamport.aether.world.feature.util.BlockPallet;
-import teamport.aether.world.feature.util.WorldFeatureBlock;
-import teamport.aether.world.feature.util.WorldFeatureComponent;
-import teamport.aether.world.feature.util.WorldFeaturePoint;
+import teamport.aether.world.feature.chest.dungeon.AetherBronzeDungeonChest;
+import teamport.aether.world.feature.chest.dungeon.AetherDungeonChest;
+import teamport.aether.world.feature.util.*;
 
 import java.util.*;
 
@@ -203,7 +201,7 @@ public abstract class BaseBronzeRoom extends WorldFeature {
         }
         for (WorldFeatureBlock wfblock : this.chest.getBlockList()) {
             BlockLogicChest.setDefaultDirection(this.world, new TilePos(wfblock.getX(), wfblock.getY(), wfblock.getZ()));
-            populateChest(this.world, this.random, wfblock, WorldFeatureAetherBronzeDungeon::generateLoot);
+            AetherDungeonChest.populateChest(this.world, this.random, wfblock, AetherBronzeDungeonChest::generateLoot);
 
             if (this.world.rand.nextInt(256) == 0 && wfblock.getBlockId() == AetherBlocks.CHEST_MIMIC_SKYROOT.id()) {
                 placeWallace(this.world, wfblock.getX(), wfblock.getY(), wfblock.getZ());

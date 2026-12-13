@@ -1,17 +1,10 @@
 package teamport.aether.world.feature.util;
 
 import it.unimi.dsi.fastutil.Pair;
-import net.minecraft.core.block.Block;
-import net.minecraft.core.block.BlockLogicChest;
-import net.minecraft.core.block.entity.TileEntity;
 import net.minecraft.core.item.ItemStack;
-import net.minecraft.core.player.inventory.container.Container;
 import net.minecraft.core.util.helper.Direction;
 import net.minecraft.core.world.World;
-import net.minecraft.core.world.pos.TilePos;
-import net.minecraft.core.world.pos.TilePosc;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,63 +63,6 @@ public class WorldFeatureComponent {
 
     public WorldFeaturePoint getTail() {
         return tail;
-    }
-
-    public static void populateChest(
-        World world,
-        Random random,
-        @NonNull WorldFeatureBlock wfb,
-        LootGenerator lootGenerator
-    ) {
-        Container inventory = getOrCreateChestInventory(world, new TilePos(wfb.getX(), wfb.getY(), wfb.getZ()));
-
-        if (inventory == null) return;
-        List<ItemStack> stacks = lootGenerator.generate(random);
-
-        for (ItemStack stack : stacks) {
-            WorldFeatureComponent.placeItemInChest(random, stack, inventory);
-        }
-    }
-
-    public static @Nullable Container getOrCreateChestInventory(@NonNull World world, TilePosc pos) {
-        TileEntity tileEntity = world.getTileEntity(pos);
-        if (tileEntity == null) {
-            Block<?> block = world.getBlockType(pos);
-            if (block.entitySupplier == null) return null;
-
-            tileEntity = block.entitySupplier.get();
-            world.setTileEntity(pos, tileEntity);
-        }
-
-        if (!(tileEntity instanceof Container)) return null;
-        return BlockLogicChest.getInventory(world, pos);
-    }
-
-    public static void placeItemInChest(Random random, @Nullable ItemStack itemstack, @NonNull Container inventory) {
-        if (itemstack == null) return;
-        int invSize = inventory.getContainerSize();
-        int index = random.nextInt(invSize);
-        int count = invSize;
-        while (count-- > 0) {
-            ItemStack stack = inventory.getItem(index);
-            if (stack == null) {
-                break;
-            }
-            if (stack.itemID == itemstack.itemID) {
-                if (stack.getMaxStackSize() >= stack.stackSize + itemstack.stackSize) {
-                    itemstack.stackSize += stack.stackSize;
-                    break;
-                } else {
-                    itemstack.stackSize = itemstack.stackSize - stack.getMaxStackSize() + stack.stackSize;
-                    stack.stackSize = stack.getMaxStackSize();
-                }
-            }
-            index++;
-            if (index >= invSize) {
-                index = 0;
-            }
-        }
-        inventory.setItem(index, itemstack);
     }
 
     public static @NonNull WorldFeatureComponent drawSphere(
