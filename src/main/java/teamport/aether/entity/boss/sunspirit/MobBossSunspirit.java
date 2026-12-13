@@ -353,32 +353,25 @@ public class MobBossSunspirit extends MobBossFlying {
 
     @Override
     public void onDeath(Entity entityKilledBy) {
-        DungeonMap.runWithDungeon(dungeonID, d -> d.unlock(world));
-
-        if (!this.world.isClientSide && world.dimension == AetherDimension.getAether()) {
-            AetherDimension.unlockDaylightCycle(world);
+        DungeonMap.runWithDungeon(this.dungeonID, d -> d.unlock(this.world));
+        if (!this.world.isClientSide && this.world.dimension == AetherDimension.getAether()) {
+            AetherDimension.unlockDaylightCycle(this.world);
         }
-
-        world.players.stream()
+        this.world.players.stream()
             .filter(player -> player.distanceTo(this) < 32)
             .forEach(players -> {
                 MessageMaker.sendMessage(players, LIGHT_BLUE + TRANSLATOR.translateKey("boss_sunspirit.dies"));
                 players.triggerAchievement(AetherAchievements.GOLD);
             });
-
         this.world.playSoundAtEntity(null, this, "aether:achievement.gold", 0.5f, 1.0f);
-
         if (!EnvironmentHelper.isMultiplayerServer()) {
             MobBoss.stop();
         }
-
         if (!EnvironmentHelper.isMultiplayerClient()) {
-            if(this.random.nextInt(512) == 0){
+            if(this.random.nextInt(16) == 0){
                 this.world.dropItem(new TilePos((int) this.x, (int) this.y, (int) this.z), AetherItems.TOOL_SWORD_PHOENIX.getDefaultStack());
             }
-            if(this.random.nextInt(1024) == 0){
-//                this.world.dropItem(new TilePos((int) this.x, (int) this.y, (int) this.z), AetherItems.TOOL_SWORD_PHOENIX.getDefaultStack()); // golden medalian
-            }
+            if(this.random.nextInt(32) == 0){}
         }
         super.onDeath(entityKilledBy);
     }
