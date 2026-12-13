@@ -27,7 +27,6 @@ import java.util.Random;
 import static teamport.aether.entity.DamageInstance.inst;
 
 public class ItemJebber extends Item {
-	private static final int MAXDAMAGE = 19;
 
 	public ItemJebber(String translationKey, String namespaceId, int id, ToolMaterial material) {
 		super(translationKey, namespaceId, id);
@@ -36,15 +35,11 @@ public class ItemJebber extends Item {
 	}
 
     @Override
-	public float getStrVsBlock(@NotNull ItemStack itemstack, Block<?> block) {
-		return block.hasTag(AetherBlockTags.BRIDLE) ? 100.0F : 1.5F;
-	}
-
-    @Override
     public @Nullable ItemStack onUse(@NotNull ItemStack selfStack, @NotNull World world, @NotNull Player player) {
         if (player.attackTime <= 0) {
             player.attackTime = 20;
             player.swingItem();
+            //TODO find a better sound
             player.world.playSoundAtEntity(player, player, "aether_battle:wand.laser.shot",
                 0.4F + ((EntityAccessor)player).getRandom().nextFloat() * 0.2f,
                 0.9F + ((EntityAccessor)player).getRandom().nextFloat() * 0.9f
@@ -71,40 +66,21 @@ public class ItemJebber extends Item {
 	}
 
 	public DamageInstance[] setUpDamage(Random random) {
-		int[] rolls = new int[5];
-		int count = 1;
-		rolls[0] = ItemJebber.rollDice(random);
-		while (rolls[count - 1] > 19) {
-			rolls[count] = ItemJebber.rollDice(random);
-			count++;
-		}
-		DamageInstance[] instances = new DamageInstance[count];
-		List<DamageType> damageTypes = DamageType.values();
-		for (int c = 0; c < count; c++) {
-			instances[c] = inst(rolls[c], damageTypes.get(random.nextInt(damageTypes.size())));
-		}
-		return instances;
-	}
-
-	public static int rollDice(Random random) {
-		return random.nextInt(MAXDAMAGE) + 1;
-	}
-
-    @Override
-    public void onUseByActivator(
-        @NotNull ItemStack selfStack,
-        @NotNull World world, @NotNull TileEntityActivator activator,
-        @NotNull Random random,
-        @NotNull TilePosc blockPos, @NotNull Direction direction,
-        double offX, double offY, double offZ
-    ) {
-        TilePosc nTilePos = blockPos.add(direction, new TilePos());
-        Block<?> block = world.getBlockType(nTilePos);
-        if (block.hasTag(AetherBlockTags.BRIDLE)) {
-            world.setBlockTypeNotify(nTilePos, Blocks.AIR);
-            world.playBlockEvent(nTilePos, LevelListener.EVENT_BLOCK_BREAK, block.id());
+        List<DamageType> damageTypeList = DamageType.values();
+		int damageInstancesCount = random.nextInt(2);
+        int totalDamage = random.nextInt(7) + 5;
+        if(damageInstancesCount == 1){
+            return new DamageInstance[]{new DamageInstance(damageTypeList.get(random.nextInt(damageTypeList.size())), totalDamage)};
         }
-    }
+        DamageInstance[] damageInstances = new DamageInstance[damageInstancesCount + 1];
+        for(int i = damageInstancesCount; i >= 0; i--){
+            DamageType type = damageTypeList.get(random.nextInt(damageTypeList.size()));
+            int damage = random.nextInt(totalDamage - i);
+            damageInstances[i] = new DamageInstance(type, damage);
+            totalDamage -= damage;
+        }
+        return damageInstances;
+	}
 
     @Override
     public boolean canHarvestBlock(@NotNull ItemStack selfStack, @NotNull Mob mob, @NotNull Block<?> block) {

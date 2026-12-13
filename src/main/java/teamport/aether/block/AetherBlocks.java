@@ -360,14 +360,14 @@ public final class AetherBlocks {
             .withSound(BlockSounds.GRASS)
             .withHardness(0.2F)
             .withLightBlock(1)
-            .withTags(BlockTags.MINEABLE_BY_AXE, AetherBlockTags.MINEABLE_BY_AETHER_AXE, BlockTags.MINEABLE_BY_HOE, BlockTags.MINEABLE_BY_SWORD, AetherBlockTags.MINEABLE_BY_AETHER_SWORD, BlockTags.MINEABLE_BY_SHEARS, BlockTags.SHEARS_DO_SILK_TOUCH, AetherBlockTags.BRIDLE);
+            .withTags(BlockTags.MINEABLE_BY_AXE, AetherBlockTags.MINEABLE_BY_AETHER_AXE, BlockTags.MINEABLE_BY_HOE, BlockTags.MINEABLE_BY_SWORD, AetherBlockTags.MINEABLE_BY_AETHER_SWORD, BlockTags.MINEABLE_BY_SHEARS, BlockTags.SHEARS_DO_SILK_TOUCH);
 
         LEAVES_OAK_GOLDEN = register("leaves.oak.golden", blockKey("leaves_oak_golden"), blockID("LEAVES_OAK_GOLDEN"),
             BlockLogicLeavesOakGolden::new)
             .withSound(BlockSounds.GRASS)
             .withHardness(0.2F)
             .withLightBlock(1)
-            .withTags(BlockTags.MINEABLE_BY_AXE, AetherBlockTags.MINEABLE_BY_AETHER_AXE, BlockTags.MINEABLE_BY_HOE, BlockTags.MINEABLE_BY_SWORD, AetherBlockTags.MINEABLE_BY_AETHER_SWORD, BlockTags.MINEABLE_BY_SHEARS, BlockTags.SHEARS_DO_SILK_TOUCH, AetherBlockTags.BRIDLE);
+            .withTags(BlockTags.MINEABLE_BY_AXE, AetherBlockTags.MINEABLE_BY_AETHER_AXE, BlockTags.MINEABLE_BY_HOE, BlockTags.MINEABLE_BY_SWORD, AetherBlockTags.MINEABLE_BY_AETHER_SWORD, BlockTags.MINEABLE_BY_SHEARS, BlockTags.SHEARS_DO_SILK_TOUCH);
 
         FLOWER_PURPLE = register("flower.aether.purple", blockKey("flower_aether_purple"), blockID("FLOWER_AETHER_PURPLE"),
             b -> new BlockLogicFlowerAether(b)
@@ -376,7 +376,7 @@ public final class AetherBlocks {
             .withSound(BlockSounds.GRASS)
             .withHardness(0.0F)
             .withOverrideColor(MaterialColor.paintedPurple)
-            .withTags(new Tag[]{BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, BlockTags.SHEARS_DO_SILK_TOUCH, BlockTags.SHEEPS_FAVOURITE_BLOCK, AetherBlockTags.PLANTABLE_IN_AETHER_JAR, AetherBlockTags.BRIDLE});
+            .withTags(new Tag[]{BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, BlockTags.SHEARS_DO_SILK_TOUCH, BlockTags.SHEEPS_FAVOURITE_BLOCK, AetherBlockTags.PLANTABLE_IN_AETHER_JAR});
 
         FLOWER_WHITE = register("flower.aether.white", blockKey("flower_aether_white"), blockID("FLOWER_AETHER_WHITE"),
             b -> new BlockLogicFlowerAether(b)
@@ -385,7 +385,7 @@ public final class AetherBlocks {
             .withSound(BlockSounds.GRASS)
             .withHardness(0.0F)
             .withOverrideColor(MaterialColor.paintedWhite)
-            .withTags(new Tag[]{BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, BlockTags.SHEARS_DO_SILK_TOUCH, BlockTags.SHEEPS_FAVOURITE_BLOCK, AetherBlockTags.PLANTABLE_IN_AETHER_JAR, AetherBlockTags.BRIDLE});
+            .withTags(new Tag[]{BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, BlockTags.SHEARS_DO_SILK_TOUCH, BlockTags.SHEEPS_FAVOURITE_BLOCK, AetherBlockTags.PLANTABLE_IN_AETHER_JAR});
 
 
         TALLGRASS_AETHER = register("tallgrass.aether", blockKey("tallgrass_aether"), blockID("TALLGRASS_AETHER"),
@@ -393,26 +393,26 @@ public final class AetherBlocks {
                 .setKilledByWeather())
             .withSound(BlockSounds.GRASS)
             .withHardness(0.0F)
-            .withTags(BlockTags.MINEABLE_BY_SHEARS, BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLACE_OVERWRITES, BlockTags.SHEEPS_FAVOURITE_BLOCK, BlockTags.SHEARS_DO_SILK_TOUCH, AetherBlockTags.BRIDLE);
+            .withTags(BlockTags.MINEABLE_BY_SHEARS, BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLACE_OVERWRITES, BlockTags.SHEEPS_FAVOURITE_BLOCK, BlockTags.SHEARS_DO_SILK_TOUCH);
 
         DEADBUSH_AETHER = register("deadbush.aether", blockKey("deadbush_aether"), blockID("DEADBUSH_AETHER"),
             b -> new BlockLogicDeadBushAether(b)
                 .setKilledByWeather())
             .withSound(BlockSounds.GRASS)
             .withHardness(0.0F)
-            .withTags(BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLACE_OVERWRITES, BlockTags.SHEARS_DO_SILK_TOUCH, AetherBlockTags.PLANTABLE_IN_AETHER_JAR, AetherBlockTags.BRIDLE);
+            .withTags(BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLACE_OVERWRITES, BlockTags.SHEARS_DO_SILK_TOUCH, AetherBlockTags.PLANTABLE_IN_AETHER_JAR);
 
         SAPLING_SKYROOT = register("sapling.skyroot", blockKey("sapling_skyroot"), blockID("SAPLING_SKYROOT"),
             BlockLogicSaplingSkyroot::new)
             .withSound(BlockSounds.GRASS)
             .withHardness(0.0F)
-            .withTags(BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, AetherBlockTags.PLANTABLE_IN_AETHER_JAR, AetherBlockTags.BRIDLE);
+            .withTags(BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, AetherBlockTags.PLANTABLE_IN_AETHER_JAR);
 
         SAPLING_OAK_GOLDEN = register("sapling.oak.golden", blockKey("sapling_oak_golden"), blockID("SAPLING_OAK_GOLDEN"),
             BlockLogicSaplingOakGolden::new)
             .withSound(BlockSounds.GRASS)
             .withHardness(0.0F)
-            .withTags(BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, AetherBlockTags.PLANTABLE_IN_AETHER_JAR, AetherBlockTags.BRIDLE);
+            .withTags(BlockTags.BROKEN_BY_FLUIDS, BlockTags.PLANTABLE_IN_JAR, AetherBlockTags.PLANTABLE_IN_AETHER_JAR);
 
         ICESTONE = register("icestone", blockKey("icestone"), blockID("ICESTONE"),
             BlockLogicIceStone::new)
@@ -549,7 +549,7 @@ public final class AetherBlocks {
             .withHardness(0.3F)
             .withLightEmission(7)
             .withLightBlock(0)
-            .withTags(AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE, BlockTags.EXTENDS_MOTION_SENSOR_RANGE, AetherBlockTags.BRIDLE);
+            .withTags(AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE, BlockTags.EXTENDS_MOTION_SENSOR_RANGE);
 
         DOOR_GLASS_QUICKSOIL_BOTTOM = register("door.glass.quicksoil.bottom", blockKey("door_glass_quicksoil_bottom"), blockID("DOOR_GLASS_QUICKSOIL_BOTTOM"),
             block -> new BlockLogicDoorGlassQuicksoil(block, Materials.GLASS, false, false, () -> AetherItems.DOOR_GLASS_AMBROSIUM))
@@ -558,7 +558,7 @@ public final class AetherBlocks {
             .withLightEmission(7)
             .withLightBlock(0)
             .setStatParent(() -> AetherItems.DOOR_GLASS_AMBROSIUM)
-            .withTags(new Tag[]{AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE, BlockTags.NOT_IN_CREATIVE_MENU, AetherBlockTags.BRIDLE});
+            .withTags(new Tag[]{AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE, BlockTags.NOT_IN_CREATIVE_MENU});
 
         DOOR_GLASS_QUICKSOIL_TOP = register("door.glass.quicksoil.top", blockKey("door_glass_quicksoil_top"), blockID("DOOR_GLASS_QUICKSOIL_TOP"),
             block -> new BlockLogicDoorGlassQuicksoil(block, Materials.GLASS, true, false, () -> AetherItems.DOOR_GLASS_AMBROSIUM))
@@ -567,7 +567,7 @@ public final class AetherBlocks {
             .withLightEmission(7)
             .withLightBlock(0)
             .setStatParent(() -> AetherItems.DOOR_GLASS_AMBROSIUM)
-            .withTags(new Tag[]{AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE, BlockTags.NOT_IN_CREATIVE_MENU, AetherBlockTags.BRIDLE});
+            .withTags(new Tag[]{AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE, BlockTags.NOT_IN_CREATIVE_MENU});
 
         TRAPDOOR_GLASS_QUICKSOIL = register("trapdoor.glass.quicksoil", blockKey("trapdoor_glass_quicksoil"), blockID("TRAPDOOR_GLASS_QUICKSOIL"),
             b -> new BlockLogicTrapDoorGlassQuicksoil(b, Materials.GLASS))
@@ -575,7 +575,7 @@ public final class AetherBlocks {
             .withHardness(0.3F)
             .withLightEmission(7)
             .withLightBlock(0)
-            .withTags(AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE, AetherBlockTags.BRIDLE);
+            .withTags(AetherBlockTags.MINEABLE_BY_AETHER_PICKAXE);
     }
 
     private static void registerSkyroot() {

@@ -679,6 +679,7 @@ public class AetherModels {
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.ARMOR_GLOVES_OBSIDIAN));
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.ARMOR_GLOVES_PHOENIX).setFullBright());
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.ARMOR_GLOVES_NEPTUNE));
+        //TODO make a better icon for the gloves, I kinda dont like it still.
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.ULT_GLOVES));
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.UNCHARGED_ULT_GLOVES));
 
@@ -763,6 +764,7 @@ public class AetherModels {
         dispatcher.addDispatch(handheldTool(AetherItems.TOOL_STAFF_CLOUD));
 
         dispatcher.addDispatch(new ItemModelStandard(AetherItems.TOOL_DUNGEON_COMPASS));
+        //TODO make a better icon for ther jebber, I kinda dont like it still.
         dispatcher.addDispatch(new ItemModelJebber(AetherItems.TOOL_JEBBER)
             .setOverlay(MOD_ID + ":item/jebber/orb")
             .setIcon(MOD_ID + ":item/jebber/wand")

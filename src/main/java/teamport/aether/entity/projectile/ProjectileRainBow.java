@@ -119,13 +119,7 @@ public class ProjectileRainBow extends Projectile {
         if(hitResult instanceof HitResult.Entity hitEntity){
             MobUtil.multiHit(this.owner, hitEntity.entity, this.damageInstances);
         }
-        if(hitResult instanceof HitResult.Tile hitTile){
-            TilePosc pos = hitTile.tilePos;
-			Block<?> block = this.world.getBlockType(pos);
-			if (block.hasTag(AetherBlockTags.BRIDLE)) {
-				this.world.setBlockTypeNotify(pos, Blocks.AIR);
-				this.world.playBlockEvent(pos, LevelListener.EVENT_BLOCK_BREAK, block.id());
-			}
+        if(hitResult instanceof HitResult.Tile){
 			this.doEffect();
 		}
 		this.remove();
