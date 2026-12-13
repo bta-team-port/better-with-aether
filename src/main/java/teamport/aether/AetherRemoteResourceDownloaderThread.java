@@ -131,7 +131,7 @@ public class AetherRemoteResourceDownloaderThread extends Thread {
                 }
 
             } catch (Exception e) {
-                LOGGER.error("Failed to assess local file: {}", soundFile);
+                LOGGER.error("Failed to assess local file: {}", soundFile, e);
             }
 
             if (fileAlreadyDownloaded) {
@@ -153,7 +153,7 @@ public class AetherRemoteResourceDownloaderThread extends Thread {
                 try {
                     downloadSoundFile(key, soundFile);
                 } catch (Exception e) {
-                    LOGGER.error("Failed to download File: {}", key);
+                    LOGGER.error("Failed to download File: {}", key, e);
                 }
 
                 progress.incrementAndGet();
