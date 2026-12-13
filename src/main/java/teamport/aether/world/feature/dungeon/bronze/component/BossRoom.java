@@ -7,7 +7,7 @@ import teamport.aether.AetherGlobals;
 import teamport.aether.block.AetherBlocks;
 import teamport.aether.entity.boss.slider.MobBossSlider;
 import teamport.aether.item.AetherItems;
-import teamport.aether.world.feature.chest.WorldFeatureAetherBronzeChest;
+import teamport.aether.world.feature.chest.treasure.AetherBronzeTreasureChest;
 import teamport.aether.world.feature.dungeon.bronze.DungeonLogicBronzeDungeon;
 import teamport.aether.world.feature.util.BlockPallet;
 import teamport.aether.world.feature.util.WorldFeatureComponent;
@@ -60,7 +60,7 @@ public class BossRoom extends BaseBronzeRoom {
         dungeon.setGenerated(true);
 
         dungeon.setClearArea(new ObjectObjectMutablePair<>(wfp(x, y - 2, z), wfp(x + 16, y + 14, z + 16)));
-        new WorldFeatureAetherBronzeChest().place(world, random, new TilePos(x + 7 + random.nextInt(2), y - 1, z + 7 + random.nextInt(2)));
+        new AetherBronzeTreasureChest().place(world, random, new TilePos(x + 7 + random.nextInt(2), y - 1, z + 7 + random.nextInt(2)));
         List<WorldFeaturePoint> treasureDoor = new ArrayList<>();
         treasureDoor.add(wfp(x + 7, y + 1, z + 7));
         treasureDoor.add(wfp(x + 8, y + 1, z + 7));

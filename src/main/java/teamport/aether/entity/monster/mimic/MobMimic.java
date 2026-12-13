@@ -43,7 +43,7 @@ import teamport.aether.entity.player.PlayerUtil;
 import teamport.aether.helper.ParticleMaker;
 import teamport.aether.item.item_tool.ItemToolAxeAether;
 import teamport.aether.item.item_tool.ItemToolPickaxeAether;
-import teamport.aether.world.feature.util.WorldFeatureComponent;
+import teamport.aether.world.feature.chest.dungeon.AetherDungeonChest;
 import teamport.aether.world.feature.util.WorldFeaturePoint;
 import turniplabs.halplibe.helper.EnvironmentHelper;
 
@@ -333,7 +333,7 @@ public class MobMimic extends MobMonsterAether implements Enemy {
         IntIntPair blockAndMeta = getTarget(world, point);
         world.setBlockAndMetadataWithNotify(point.getX(), point.getY(), point.getZ(), blockAndMeta.first(), blockAndMeta.second());
         BlockLogicChestMimic.setRandomDirections(world, this.random, point.getX(), point.getY(), point.getZ());
-        WorldFeatureComponent.getOrCreateChestInventory(world, new TilePos(point.getX(), point.getY(), point.getZ()));
+        AetherDungeonChest.getOrCreateChestInventory(world, new TilePos(point.getX(), point.getY(), point.getZ()));
         TileEntity tileEntity = world.getTileEntity(point.getX(), point.getY(), point.getZ());
         if (tileEntity instanceof TileEntityMimic tileEntityMimic)
             tileEntityMimic.setCustomName(this.nickname, this.chatColor);
@@ -378,7 +378,7 @@ public class MobMimic extends MobMonsterAether implements Enemy {
         }
         List<WeightedRandomLootObject> listLootObj = this.getMobDrops();
         for (WeightedRandomLootObject lootObj : listLootObj) {
-            WorldFeatureComponent.placeItemInChest(random, lootObj.getDefinedItemStack(), inventory);
+            AetherDungeonChest.placeItemInChest(random, lootObj.getDefinedItemStack(), inventory);
         }
     }
 
