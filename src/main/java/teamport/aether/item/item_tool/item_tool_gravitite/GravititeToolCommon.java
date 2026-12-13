@@ -7,7 +7,6 @@ import net.minecraft.core.block.tag.BlockTags;
 import net.minecraft.core.entity.Mob;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
-import net.minecraft.core.util.helper.DamageType;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.world.pos.TilePosc;
@@ -45,9 +44,9 @@ public interface GravititeToolCommon {
     default boolean hitEntity(@NonNull ItemStack itemstack, @NonNull Mob target, @NonNull Mob attacker) {
         if (target instanceof Mob && target.hurtTime == 10) {
             if(attacker.isSneaking() && attacker instanceof Player){
-                MobUtil.knockback(target, attacker, 3.0F/4.0F, 0.4f);
+                MobUtil.knockback(target, attacker, 0.75f, 0.4f);
             }else{
-                MobUtil.knockback(target, attacker, 0.4f, 3.0F/4.0F);
+                MobUtil.knockback(target, attacker, 0.4f, 0.75f);
             }
         }
         return true;
